@@ -24,4 +24,3 @@ func test():
 func mix(dt,_walking,inside):
     if not started or not enabled: return
     city_sound.volume_db=move_toward(city_sound.volume_db,-14 if inside else -6,dt*12)
-    if not city_sound.playing: start()
