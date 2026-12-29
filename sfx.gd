@@ -21,7 +21,6 @@ func player(parent,stream,db,distance):
     p.max_distance=distance
     p.unit_size=6
     p.bus="City"
-    p.playback_type=AudioServer.PLAYBACK_TYPE_STREAM
     parent.add_child(p)
     return p
 func tick(_dt):
