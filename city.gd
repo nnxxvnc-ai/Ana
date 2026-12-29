@@ -467,7 +467,6 @@ func lights():
         data.encode_s16(i*2,int((signf(sin(TAU*410*t))+signf(sin(TAU*515*t)))*4500*minf(1,(0.4-t)*20)))
     w.data=data
     horn.stream=w
-    horn.playback_type=AudioServer.PLAYBACK_TYPE_STREAM
     horn.volume_db=-8
     add_child(horn)
 func market():
