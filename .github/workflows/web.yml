@@ -36,6 +36,7 @@ jobs:
           "$G" --headless --path . --import
           "$G" --headless --path . --export-release "Web" build/index.html
           test -f build/index.html -a -f build/index.pck -a -f build/index.wasm
+          cp city.mp3 build/city.mp3
       - uses: actions/upload-pages-artifact@v4
         with:
           path: build
