@@ -9,6 +9,7 @@ var blocks=[]
 var folk=[]
 var birds=[]
 var cars=[]
+var banner_no=0
 var tram
 const TRAM_Z=46.4
 const TRAM_SPEED=8.0
@@ -221,7 +222,9 @@ func banner(v,yaw):
     var n=Vector3(0,0,1).rotated(Vector3.UP,yaw)
     a.tile(v,Vector3(4.6,0.8,0.08),"8e2430","b",yaw)
     for y in [-0.45,0.45]: a.tile(v+Vector3(0,y,0),Vector3(4.8,0.08,0.1),"e3b64f","b",yaw)
-    a.text(self,v+n*0.08,"WELCOME TO BRUSSELS!",34).rotation.y=yaw
+    var words=["WELCOME TO BRUSSELS!","MERRY CHRISTMAS!","HAPPY NEW YEAR 2027!"]
+    a.text(self,v+n*0.08,words[banner_no%3],34).rotation.y=yaw
+    banner_no+=1
 func door(v,w,h,leaf,glass):
     a.tile(v+Vector3(0,h/2,0),Vector3(w+0.34,h+0.2,0.1),STONE)
     for s in [-1,1]:
