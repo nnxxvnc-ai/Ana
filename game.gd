@@ -258,10 +258,10 @@ func interact():
 			if not p.home:
 				tick(8)
 				say("Nobody home. Even the cat is out.")
-			else: deal(p)
+			else: film("door",3.6,deal.bind(p),p)
 		"person":
 			p.used=day
-			ask(p)
+			film("talk",3.6,ask.bind(p),p)
 		"bench": film("bench",8,recover,p)
 		"car":
 			p.used=day
