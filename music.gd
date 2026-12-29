@@ -1,26 +1,36 @@
 extends Node
 var enabled=true
 var started=false
+var web=OS.has_feature("web")
+var volume=-6.0
 var city_sound=AudioStreamPlayer.new()
+func js(code):
+    JavaScriptBridge.eval(code,true)
 func _ready():
+    if web:
+        js("window.citySound=new Audio('city.mp3');window.citySound.loop=true;window.citySound.volume=0.5;")
+        return
     add_child(city_sound)
-    city_sound.playback_type=AudioServer.PLAYBACK_TYPE_STREAM
-    var stream=preload("res://city.mp3")
+    var stream=load("res://city.mp3")
     stream.loop=true
     city_sound.stream=stream
-    city_sound.volume_db=-6
+    city_sound.volume_db=volume
 func start():
     started=true
-    if enabled: city_sound.play()
+    if not enabled: return
+    if web: js("window.citySound.play()")
+    else: city_sound.play()
 func toggle():
     enabled=not enabled
     if enabled: start()
+    elif web: js("window.citySound.pause()")
     else: city_sound.stop()
 func test():
     enabled=true
     start()
-    city_sound.volume_db=0
-    print("Driver: ",AudioServer.get_driver_name()," / Master mute: ",AudioServer.is_bus_mute(0))
-func mix(dt,_walking,inside):
-    if not started or not enabled: return
-    city_sound.volume_db=move_toward(city_sound.volume_db,-14 if inside else -6,dt*12)
+func mix(_dt,_walking,inside):
+    var target=-14.0 if inside else -6.0
+    if target==volume: return
+    volume=target
+    if web: js("window.citySound.volume=%f"%db_to_linear(volume))
+    else: city_sound.volume_db=volume
